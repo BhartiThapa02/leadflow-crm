@@ -8,6 +8,10 @@ from google import genai
 from google.genai import types
 
 
+# These are small jobs, so a little thinking is enough. It keeps answers fast and cheap.
+QUICK = types.ThinkingConfig(thinking_level="low")
+
+
 class AIUnavailable(Exception):
     """Gemini is off, too slow, over its limit, or gave an answer we can't use."""
 
@@ -36,8 +40,11 @@ def _client():
     """Use as `with _client() as client:`. The connection closes when the block ends."""
     if not is_on():
         raise AIUnavailable("No Gemini key is set.")
+    # If Google is busy for a moment, try up to 3 times before giving up.
+    retry = types.HttpRetryOptions(attempts=3, http_status_codes=[500, 502, 503, 504])
     return genai.Client(
-        api_key=settings.GEMINI_API_KEY, http_options=types.HttpOptions(timeout=30_000)
+        api_key=settings.GEMINI_API_KEY,
+        http_options=types.HttpOptions(timeout=60_000, retry_options=retry),
     )
 
 
@@ -51,6 +58,7 @@ def ask_for_fields(instructions, text, schema):
                 contents=text,
                 config=types.GenerateContentConfig(
                     system_instruction=instructions,
+                    thinking_config=QUICK,
                     response_mime_type="application/json",
                     response_json_schema=schema.model_json_schema(),
                 ),
@@ -96,6 +104,7 @@ def chat_with_tools(instructions, question, tools, run_tool, max_steps=5):
     """
     config = types.GenerateContentConfig(
         system_instruction=instructions,
+        thinking_config=QUICK,
         tools=[types.Tool(function_declarations=tools)],
         automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True),
     )

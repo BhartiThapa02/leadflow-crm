@@ -12,7 +12,10 @@ def react_app(request):
     """Send the React page for every address that is not an API or admin page."""
     page = settings.FRONTEND_DIST / "index.html"
     if not page.exists():
-        return HttpResponse("LeadFlow API is running.", content_type="text/plain")
+        return HttpResponse(
+            "The API is running. Start the React screens with: cd frontend, npm run dev",
+            content_type="text/plain",
+        )
     return FileResponse(page.open("rb"), content_type="text/html")
 
 
@@ -21,5 +24,6 @@ urlpatterns = [
     path("api/health/", health),
     path("api/auth/", include("accounts.urls")),
     path("api/", include("leads.urls")),
+    path("api/", include("ai.urls")),
     re_path(r"^(?!api/|admin/|static/|assets/).*$", react_app),
 ]

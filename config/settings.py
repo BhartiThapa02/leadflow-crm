@@ -160,11 +160,11 @@ REFRESH_COOKIE = "leadflow_refresh"
 # AI. With no key, LeadFlow uses simple keyword rules instead of Gemini.
 
 GEMINI_API_KEY = config("GEMINI_API_KEY", default="")
-GEMINI_MODEL = config("GEMINI_MODEL", default="gemini-3.8-flash")
+GEMINI_MODEL = config("GEMINI_MODEL", default="gemini-3.5-flash-lite")
 GEMINI_EMBED_MODEL = config("GEMINI_EMBED_MODEL", default="gemini-embedding-2")
 # Dollars per 1 million tokens, used only to estimate cost in the quality report.
-AI_PRICE_INPUT = config("AI_PRICE_INPUT", default=1.50, cast=float)
-AI_PRICE_OUTPUT = config("AI_PRICE_OUTPUT", default=7.50, cast=float)
+AI_PRICE_INPUT = config("AI_PRICE_INPUT", default=0.30, cast=float)
+AI_PRICE_OUTPUT = config("AI_PRICE_OUTPUT", default=2.50, cast=float)
 
 # Background jobs. With REDIS_URL they run in Celery; without it, in a thread.
 
