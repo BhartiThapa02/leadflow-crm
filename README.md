@@ -3,6 +3,10 @@
 A sales CRM that helps teams reply to enquiries on time. Every enquiry becomes a lead with an owner,
 a status and a waiting clock. AI reads the message and drafts a reply, and a person approves it.
 
+**Live demo:** https://leadflow-xd9q.onrender.com (press **Try the demo**, no sign-up needed)
+
+The free server sleeps when nobody uses it, so the first visit can be slow.
+
 ![The Today page lists who to contact first](docs/today.png)
 
 ## The problem
