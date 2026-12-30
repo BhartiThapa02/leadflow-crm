@@ -20,5 +20,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/health/", health),
     path("api/auth/", include("accounts.urls")),
+    path("api/auth/", include("accounts.urls")),
+    path("api/", include("leads.urls")),
     re_path(r"^(?!api/|admin/|static/|assets/).*$", react_app),
 ]
