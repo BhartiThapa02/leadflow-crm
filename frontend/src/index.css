@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans/wdth.css";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --color-page: #dde2ea;
+  --color-surface: #f0f3f7;
+  --color-input: #f8f9fb;
+  --color-ink: #1b2533;
+  --color-soft: #4c596b;
+  --color-line: #c5cdd9;
+  --color-edge: #8d9aac;
+  --color-brand: #1f56a3;
+  --color-brand-dark: #17427f;
+  --color-tint: #d3dfef;
+  --color-side: #1e2b3f;
+  --color-side-line: #35445c;
+  --color-side-text: #c3cddb;
+  --color-late: #a82a1c;
+  --color-late-soft: #f3d9d5;
+  --color-warm: #6b4700;
+  --color-warm-soft: #f0dfb4;
+}
+
+@layer base {
+  body { @apply bg-page text-ink antialiased; }
+  h1, h2, h3 { @apply font-semibold; text-wrap: balance; font-stretch: 92%; }
+  button, a, select { @apply cursor-pointer; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+}
+
+@utility card { @apply rounded-xl border border-line bg-surface; }
+@utility field { @apply w-full rounded-lg border border-edge bg-input px-3 py-2 text-base; }
