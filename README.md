@@ -35,11 +35,13 @@ If Gemini is off or fails, keyword rules and a template take over, so no lead is
 
 ## AI quality
 
-| Reader                   | All fields                                                  | Urgency | Budget | People | Need |
-| ------------------------ | ----------------------------------------------------------- | ------- | ------ | ------ | ---- |
-| Keyword rules (baseline) | 78%                                                         | 77%     | 77%    | 80%    | 77%  |
-| Gemini                   | Run `python manage.py check_ai_quality` and add your result |         |        |        |      |
+| Reader                   | All fields | Urgency | Budget | People | Need |
+| ------------------------ | ---------- | ------- | ------ | ------ | ---- |
+| Keyword rules (baseline) | 78%        | 77%     | 77%    | 80%    | 77%  |
+| Gemini 3.5 Flash-Lite    | **97%**    | 100%    | 97%    | 90%    | 100% |
 
+Gemini took 5.7 seconds per enquiry on average, on the free tier. At the paid price, 1,000 enquiries
+would cost about $0.24. Measured on 30 December 2026.
 The 30 samples are written by hand and are a small test, not proof of accuracy on real customers.
 
 ## How it is built
