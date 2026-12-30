@@ -1,0 +1,50 @@
+# Runs the complete system on one computer: docker compose up --build
+x-app: &app
+  build: .
+  environment: &env
+    SECRET_KEY: only-for-this-computer-never-use-it-on-a-live-site
+    DEBUG: "True"
+    DATABASE_URL: postgres://leadflow:leadflow@db:5432/leadflow
+    REDIS_URL: redis://redis:6379/0
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: leadflow
+      POSTGRES_PASSWORD: leadflow
+      POSTGRES_DB: leadflow
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "leadflow"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+
+  web:
+    <<: *app
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+
+  # Does the slow AI work
+  worker:
+    <<: *app
+    command: celery -A config worker --loglevel=info --concurrency=2
+    depends_on: [web]
+    restart: on-failure
+
+  # Starts the reminders every 15 minutes
+  beat:
+    <<: *app
+    command: celery -A config beat --loglevel=info --schedule=/tmp/beat
+    depends_on: [web]
+    restart: on-failure
+
+volumes:
+  db:

@@ -1,0 +1,28 @@
+# The free server has no background worker, so GitHub starts the reminders every hour.
+# It needs repository secrets named DATABASE_URL and SECRET_KEY. Without them it does nothing.
+name: Reminders
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SECRET_KEY: ${{ secrets.SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.DATABASE_URL != ''
+      - uses: actions/setup-python@v5
+        if: env.DATABASE_URL != ''
+        with:
+          python-version: "3.13"
+          cache: pip
+      - if: env.DATABASE_URL != ''
+        run: pip install -r requirements.txt && python manage.py send_reminders
