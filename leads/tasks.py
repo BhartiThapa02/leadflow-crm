@@ -15,7 +15,15 @@ logger = logging.getLogger(__name__)
 
 @shared_task
 def read_new_lead(lead_id):
-    """Part 3 puts the AI here. For now a new lead is only saved."""
+    """Ask the AI to read a new enquiry and draft a reply."""
+    from ai.reader import read_lead
+    from ai.writer import draft_reply
+
+    lead = Lead.objects.select_related("company").filter(pk=lead_id).first()
+    if lead is None:
+        return  # Deleted before the job started.
+    read_lead(lead)
+    draft_reply(lead)
 
 
 @shared_task
