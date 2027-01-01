@@ -4,6 +4,9 @@ import { api } from "../api";
 import type { Dashboard } from "../types";
 import { Empty, ErrorText, LeadList, Loading, PageTitle } from "../ui";
 
+// The label sits at the top and the number at the bottom, so numbers in a row always line up.
+const cell = "flex flex-col justify-between bg-surface p-4 sm:p-5";
+
 export default function Today() {
   const { data, error } = useQuery({ queryKey: ["dashboard"], queryFn: () => api<Dashboard>("dashboard/"), refetchInterval: 60_000 });
   if (error) return <ErrorText error={error} />;
@@ -21,13 +24,13 @@ export default function Today() {
       <PageTitle title="Today" />
       <dl className="card mb-8 grid grid-cols-2 gap-px overflow-hidden bg-line sm:grid-cols-4">
         {numbers.map(([label, value, to]) => (
-          <Link key={label} to={to} className="bg-surface p-5 hover:bg-page">
-            <dt className="text-soft">{label}</dt>
+          <Link key={label} to={to} className={`${cell} hover:bg-page`}>
+            <dt className="text-sm text-soft sm:text-base">{label}</dt>
             <dd className="mt-1 text-3xl font-semibold tabular-nums">{value}</dd>
           </Link>
         ))}
-        <div className="bg-surface p-5">
-          <dt className="text-soft">Average first reply</dt>
+        <div className={cell}>
+          <dt className="text-sm text-soft sm:text-base">Average first reply</dt>
           <dd className="mt-1 text-3xl font-semibold tabular-nums">{data.average_reply_hours === null ? "–" : `${data.average_reply_hours} h`}</dd>
         </div>
       </dl>

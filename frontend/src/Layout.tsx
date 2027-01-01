@@ -32,13 +32,13 @@ export default function Layout() {
             <Button look="side" onClick={logOut} aria-label="Log out"><LogOut size={18} /></Button>
           </span>
         </div>
-        <nav className="flex gap-1 overflow-x-auto p-3 lg:flex-col" aria-label="Main">
+        <nav className="grid grid-cols-3 gap-1 p-3 sm:grid-cols-6 lg:flex lg:flex-col" aria-label="Main">
           {LINKS.map(([to, label, Icon]) => (
             <NavLink
               key={to}
               to={to}
               className={({ isActive }) =>
-                `flex min-h-10 items-center gap-2.5 rounded-lg px-3 whitespace-nowrap ${isActive ? "bg-brand font-semibold text-surface" : "text-side-text hover:bg-side-line"}`
+                `flex min-h-14 flex-col items-center justify-center gap-1 rounded-lg px-1 text-sm whitespace-nowrap max-[359px]:text-xs lg:min-h-10 lg:flex-row lg:justify-start lg:gap-2.5 lg:px-3 lg:text-base ${isActive ? "bg-brand font-semibold text-surface" : "text-side-text hover:bg-side-line"}`
               }
             >
               <Icon size={18} aria-hidden /> {label}
